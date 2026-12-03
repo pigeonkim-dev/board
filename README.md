@@ -8,13 +8,6 @@ board 는 IdP 가 주는 계정 식별자 하나만 받고, 게시판에서 쓸 
 - IdP 설명 저장소: https://github.com/pigeonkim-dev/sso-idp-overview
 
 ## 기능
-<<<<<<< Updated upstream
-- 회원가입 / 로그인 — Spring Security 세션 기반
-- 게시글 CRUD (작성·조회·수정·삭제) + 소프트 삭제(Delete 플래그)
-- 댓글 작성·수정·삭제, 게시글별 댓글 허용 설정 + 소프트 삭제(Delete 플래그)
-- 게시글 목록 페이지네이션
-- TailWind 기반 디자인
-=======
 
 - IdP 로그인(OIDC Authorization Code), 첫 로그인 때 닉네임 정하기
 - 조용한 로그인: IdP 에 이미 로그인돼 있으면 메인에 들어오는 것만으로 board 에도 로그인
@@ -56,7 +49,6 @@ board 는 Spring Security 의 `oidcLogout().backChannel()` 로 이를 받아 그
 ### board 에서 로그아웃
 
 board 의 [로그아웃]은 board 세션을 비운 뒤 IdP 로그아웃(end_session)으로 보내고, 끝나면 board 메인으로 돌아옵니다.
->>>>>>> Stashed changes
 
 ## 기술 스택
 
