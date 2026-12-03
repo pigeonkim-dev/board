@@ -10,7 +10,7 @@ board 는 IdP 가 주는 계정 식별자 하나만 받고, 게시판에서 쓸 
 ## 기능
 
 - IdP 로그인(OIDC Authorization Code), 첫 로그인 때 닉네임 정하기
-- 조용한 로그인: IdP 에 이미 로그인돼 있으면 메인에 들어오는 것만으로 board 에도 로그인
+- `prompt=none` 인증 요청(OpenID Connect Core 1.0): IdP 에 이미 로그인돼 있으면 메인에 들어오는 것만으로 board 에도 로그인
 - back-channel 로그아웃 받기: IdP 에서 로그아웃하면 board 세션도 끊김
 - 게시글 작성·조회·수정·삭제, 목록 페이지(10개씩), 삭제는 상태값으로 표시(소프트 삭제)
 - 댓글 작성·수정·삭제, 글마다 댓글 허용 여부 설정, 소프트 삭제
@@ -31,7 +31,9 @@ scope 는 `openid` 하나만 요청합니다. board 가 받는 것은 ID 토큰�
 
 테이블도 이 경계를 따릅니다. `members` 에는 IdP 식별자(`public_id`)와 역할만, `profiles` 에는 닉네임(중복 불가)과 소개를 둡니다.
 
-### 조용한 로그인 (prompt=none)
+### prompt=none 인증 요청
+
+`prompt=none` 은 OpenID Connect Core 1.0 의 인증 요청 값입니다. IdP 는 로그인 화면도 동의 화면도 띄우지 않고, 사용자가 이미 로그인되어 있는지만 확인합니다. 로그인되어 있지 않으면 `login_required` 오류를 돌려줍니다.
 
 메인(`/`)에 처음 온 비로그인 방문자를 `prompt=none` 을 붙여 IdP 로 한 번 보냅니다.
 
@@ -63,10 +65,10 @@ board 의 [로그아웃]은 board 세션을 비운 뒤 IdP 로그아웃(end_sess
 ```
 board-core         도메인 엔티티, 서비스, 리포지토리, Flyway 마이그레이션. 웹을 모른다
 board-web-common   웹 공통 부품: OIDC 로그인 주체, 로그인 화면, 전역 예외 처리, 공통 시큐리티 부품
-board-web-user     게시판 사이트: 컨트롤러, 화면, 시큐리티 설정, 조용한 로그인
+board-web-user     게시판 사이트: 컨트롤러, 화면, 시큐리티 설정, prompt=none 인증 요청
 ```
 
-## 설계 결정
+## 설계
 
 - **개인 정보를 받지 않는다**: IdP 에서 받는 것은 `sub` 하나뿐입니다. 이름과 이메일을 저장하지 않습니다.
 - **회원과 프로필 분리**: 인증에 필요한 것(`members`)과 화면에 보이는 것(`profiles`)을 나눴습니다.
@@ -97,6 +99,6 @@ http://127.0.0.1:8080
 테스트는 41개입니다.
 
 - 단위 테스트 13개: 서비스(게시글, 댓글, Mockito), OIDC 로그인 주체
-- `@SpringBootTest` 28개: 로그인, 가입, 게시글, back-channel 로그아웃, 조용한 로그인 등
+- `@SpringBootTest` 28개: 로그인, 가입, 게시글, back-channel 로그아웃, `prompt=none` 인증 요청 등
 
 `@SpringBootTest` 는 로컬 PostgreSQL 의 `board_test` DB 와 환경 변수 `DB_USERNAME` 이 필요합니다. IdP 는 띄우지 않아도 됩니다.
