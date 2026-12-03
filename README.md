@@ -8,7 +8,7 @@ Spring Boot로 만든 게시판 서비스입니다. 회원 가입·인증, 게�
 - 게시글 CRUD (작성·조회·수정·삭제) + 소프트 삭제(Delete 플래그)
 - 댓글 작성·수정·삭제, 게시글별 댓글 허용 설정 + 소프트 삭제(Delete 플래그)
 - 게시글 목록 페이지네이션
-- Bootstrap 5 반응형 UI (공통 레이아웃, 로그인 상태별 네비게이션)
+- TailWind 기반 디자인
 
 ## 기술 스택
 - Java 17 · Spring Boot · Spring MVC
